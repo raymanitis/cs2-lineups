@@ -1,5 +1,5 @@
 import type { Lineup } from '../types';
-import { MOVEMENT_LABEL, TYPE_COLOR, TYPE_LABEL } from '../labels';
+import { MOVEMENT_LABEL, TYPE_COLOR, TYPE_LABEL, parseYouTube, youTubeThumb } from '../labels';
 
 interface Props {
   l: Lineup;
@@ -9,7 +9,8 @@ interface Props {
 }
 
 export function LineupCard({ l, active, onOpen, onHover }: Props) {
-  const thumb = l.images.aim ?? l.images.result ?? l.images.position;
+  const yt = parseYouTube(l.video);
+  const thumb = l.images.aim ?? l.images.result ?? l.images.position ?? (yt ? youTubeThumb(yt) : undefined);
   return (
     <button
       className={`card ${active ? 'active' : ''}`}
@@ -21,6 +22,7 @@ export function LineupCard({ l, active, onOpen, onHover }: Props) {
       <div className="thumb">
         {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span className={`type-icon ${l.type}`} />}
         <span className="type-pill">{TYPE_LABEL[l.type]}</span>
+        {yt && <span className="play" aria-label="Has POV video" />}
       </div>
       <div className="card-body">
         <div className="card-title">{l.name}</div>

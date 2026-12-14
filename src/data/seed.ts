@@ -1,4 +1,5 @@
 import type { Lineup, Movement, Side, Site, UtilType } from '../types';
+import { VIDEOS } from './videos';
 
 // Starter catalog of common utility per map: what it is, where from, where to.
 // Exact aim spots change with map updates, so these ship without crosshair
@@ -19,8 +20,10 @@ function s(
   to: string,
   extra: Extra = {},
 ): Lineup {
+  const id = `${map}-${slug(name)}-${slug(from)}`;
   return {
-    id: `${map}-${slug(name)}-${slug(from)}`,
+    id,
+    video: VIDEOS[id],
     map,
     name,
     type,

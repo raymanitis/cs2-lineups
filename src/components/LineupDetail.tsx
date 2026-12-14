@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Lineup, MapInfo } from '../types';
-import { CLICK_LABEL, MOVEMENT_LABEL, TYPE_COLOR, TYPE_LABEL, videoUrl } from '../labels';
+import { CLICK_LABEL, MOVEMENT_LABEL, TYPE_COLOR, TYPE_LABEL, parseYouTube, videoUrl, youTubeEmbed } from '../labels';
 import { Modal } from './Modal';
 import { Radar } from './Radar';
 
@@ -22,6 +22,7 @@ export function LineupDetail({ l, map, onClose, onEdit, onDelete }: Props) {
   const [copied, setCopied] = useState(false);
   const [zoom, setZoom] = useState<string | null>(null);
   const shots = SHOTS.filter((s) => l.images[s.key]);
+  const yt = parseYouTube(l.video);
   const practice = [`map ${map.file}`, l.setpos].filter(Boolean).join('\n');
 
   const copy = async () => {
@@ -65,6 +66,19 @@ export function LineupDetail({ l, map, onClose, onEdit, onDelete }: Props) {
           )}
         </div>
 
+        {yt && (
+          <div className={`pov ${yt.vertical ? 'vertical' : ''}`}>
+            <label>POV video</label>
+            <iframe
+              src={youTubeEmbed(yt)}
+              title={`${l.name} POV video`}
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        )}
+
         {shots.length > 0 ? (
           <div className="shots">
             {shots.map((s) => (
@@ -74,7 +88,7 @@ export function LineupDetail({ l, map, onClose, onEdit, onDelete }: Props) {
               </figure>
             ))}
           </div>
-        ) : (
+        ) : yt ? null : (
           <div className="no-shots">
             No screenshots yet. Watch a video, check it in a practice server, then press <b>Edit</b> to add your own
             stand / aim / land screenshots and your <code>getpos</code>.
@@ -101,7 +115,7 @@ export function LineupDetail({ l, map, onClose, onEdit, onDelete }: Props) {
 
         <footer className="detail-actions">
           <a className="btn primary" href={videoUrl(l)} target="_blank" rel="noreferrer">
-            {l.video ? 'Watch video' : 'Find video'}
+            {yt ? 'Open on YouTube' : l.video ? 'Watch video' : 'Find video'}
           </a>
           <button className="btn" onClick={onEdit}>
             {l.builtin ? 'Edit and save as mine' : 'Edit'}

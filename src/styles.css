@@ -143,6 +143,15 @@ h1, h2 { margin: 0; letter-spacing: -0.01em; }
 .shots figure { margin: 0; cursor: zoom-in; }
 .shots img { width: 100%; border-radius: 8px; display: block; }
 .shots figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+.pov { margin-bottom: 14px; }
+.pov label { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; margin-bottom: 6px; }
+.pov iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; display: block; }
+.pov.vertical iframe { aspect-ratio: 9 / 16; width: auto; height: min(70vh, 640px); margin: 0 auto; }
+.play {
+  position: absolute; right: 8px; bottom: 8px; width: 30px; height: 22px; border-radius: 6px; background: #e62117;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.play::after { content: ''; position: absolute; left: 12px; top: 6px; border: 5px solid transparent; border-left: 8px solid #fff; border-right: 0; }
 .no-shots { background: var(--panel-2); border: 1px dashed var(--line); padding: 16px; border-radius: 8px; color: var(--muted); }
 .detail-radar { width: min(320px, 100%); margin-top: 14px; }
 .setpos { margin-top: 14px; background: var(--panel-2); padding: 12px; border-radius: 8px; }
